@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InventoryHub</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="InventoryHub home"><span class="brand-mark">I</span> InventoryHub</a>
+    <span class="topbar-note">Inventory workspace</span>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">STOCK OVERVIEW</p>
+        <h1>Inventory</h1>
+        <p class="muted">Track products, quantities, and unit prices in one place.</p>
+      </div>
+      <div class="summary-card"><span id="total-count">—</span><small>matching products</small></div>
+    </section>
+
+    <section class="panel" aria-labelledby="items-heading">
+      <div class="toolbar">
+        <div>
+          <h2 id="items-heading">Products</h2>
+          <p class="muted">Search by product name or SKU.</p>
+        </div>
+        <label class="search-box"><span class="sr-only">Search inventory</span><span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Search inventory…" autocomplete="off">
+        </label>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Loading inventory…</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>SKU</th><th>Quantity</th><th>Unit price</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="items"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="page-label" class="muted"></span>
+        <div><button id="previous" class="button secondary" type="button">Previous</button>
+          <button id="next" class="button secondary" type="button">Next</button></div>
+      </div>
+    </section>
+
+    <section class="panel form-panel" aria-labelledby="form-heading">
+      <div><p class="eyebrow">PRODUCT DETAILS</p><h2 id="form-heading">Add a product</h2></div>
+      <form id="item-form">
+        <input id="item-id" type="hidden">
+        <label>Product name<input id="name" name="name" required minlength="2" maxlength="120" placeholder="e.g. Wireless Mouse"></label>
+        <label>SKU<input id="sku" name="sku" required minlength="2" maxlength="32" placeholder="e.g. SKU-1006"></label>
+        <label>Quantity<input id="quantity" name="quantity" type="number" min="0" step="1" required value="0"></label>
+        <label>Unit price<input id="unit-price" name="unitPrice" type="number" min="0" max="1000000000" step="0.01" required value="0.00"></label>
+        <div class="form-actions"><button id="save" class="button primary" type="submit">Add product</button>
+          <button id="cancel-edit" class="button secondary hidden" type="button">Cancel</button></div>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+    <footer>InventoryHub <span>·</span> Changes are stored in memory for this demo.</footer>
+  </main>
+</body>
+</html>
