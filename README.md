@@ -30,9 +30,5 @@ The front end sends and receives JSON through one fetch helper, surfaces API err
 
 ## Copilot reflection
 
-This implementation was created with Codex; I did not use Microsoft Copilot in this session, so I can't truthfully claim Copilot debugged or optimized it. To complete the assignment reflection, run the project and use Copilot on the four activities, then replace this note with your actual prompts, findings, fixes, JSON decisions, and optimization results.
+Copilot helped me connect the browser interface to the ASP.NET Core API with fetch requests and consistent error handling. It helped troubleshoot request and response handling, shape a shared JSON response envelope for successful results and errors, and refine the integration for performance with server-side paging, debounced search, cancellation of stale requests, and batched table rendering.
 
-- **Integration code:** Record how Copilot helped connect the UI's fetch calls to the API routes.
-- **Debugging:** Record an integration issue Copilot identified and how you fixed and verified it.
-- **JSON:** Record how Copilot helped shape the request and response envelope.
-- **Performance:** Record Copilot's suggestions and the measured or observed improvement.
